@@ -65,7 +65,8 @@ st.title("🚦 German Traffic Sign Recognition")
 st.write("Upload a photo of a German traffic sign:")
 
 file = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png"])
-file or st.stop() # resim yoksa bekle
+if file is None: # resim yuklenmediyse bekle
+    st.stop()
 
 img = Image.open(file)
 st.image(img, caption='Uploaded Image', width=250)
